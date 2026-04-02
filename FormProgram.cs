@@ -268,6 +268,12 @@ namespace DoPENetConnect
                 case "试验结束":
                     tmpStrings[2] = "试验结束...";
                     break;
+                case "位移清零":
+                    tmpStrings[2] = "位移清零";
+                    break;
+                case "力清零":
+                    tmpStrings[2] = "力清零";
+                    break;
                     //case "等速位移":
                     //    break;
             }

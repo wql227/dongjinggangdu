@@ -228,6 +228,8 @@
             this.btnX_FrmProtectOption_OK = new DevComponents.DotNetBar.ButtonX();
             this.newTableBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.programDbDataSetBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.comboItem4 = new DevComponents.Editors.ComboItem();
+            this.comboItem5 = new DevComponents.Editors.ComboItem();
             this.panelEx1.SuspendLayout();
             this.panelEx_delay.SuspendLayout();
             this.panelEx_dengsuweiyi.SuspendLayout();
@@ -1201,7 +1203,9 @@
             this.comboItem129,
             this.comboItem2,
             this.comboItem3,
-            this.comboItem6});
+            this.comboItem6,
+            this.comboItem4,
+            this.comboItem5});
             this.comboBoxEx3.Location = new System.Drawing.Point(114, 68);
             this.comboBoxEx3.Name = "comboBoxEx3";
             this.comboBoxEx3.Size = new System.Drawing.Size(128, 27);
@@ -1770,6 +1774,14 @@
             // 
             this.newTableBindingSource.DataMember = "NewTable";
             // 
+            // comboItem4
+            // 
+            this.comboItem4.Text = "位移清零";
+            // 
+            // comboItem5
+            // 
+            this.comboItem5.Text = "力清零";
+            // 
             // FormProgram
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
@@ -1989,5 +2001,7 @@
         private System.Windows.Forms.BindingSource programDbDataSetBindingSource;
         private DevComponents.Editors.ComboItem comboItem139;
         private DevComponents.Editors.ComboItem comboItem140;
+        private DevComponents.Editors.ComboItem comboItem4;
+        private DevComponents.Editors.ComboItem comboItem5;
     }
 }
