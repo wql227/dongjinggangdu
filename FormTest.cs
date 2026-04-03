@@ -231,6 +231,27 @@ namespace DoPENetConnect
 
         private void FormTest_Load(object sender, EventArgs e)
         {
+
+            //设置groupPanel2和groupPanel3的位置和大小与groupPanel1相同
+            groupPanel3.Location = groupPanel2.Location;
+            groupPanel3.Size = groupPanel2.Size;
+
+            #region  设置下拉框默认
+            // 默认选中第一项
+            if (comboBox2.Items.Count > 0)
+            {
+                comboBox2.SelectedIndex = 0;
+            }
+
+            if (comboBox3.Items.Count > 0)
+            {
+                comboBox3.SelectedIndex = 0;
+            }
+
+            #endregion
+
+
+
             this.sampleFinished = false;
             this.Activate();
         }
@@ -338,6 +359,48 @@ namespace DoPENetConnect
         private void FormTest_Shown(object sender, EventArgs e)
         {
             LoadIni();
+        }
+
+        private void labelX13_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void buttonX3_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void buttonX2_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            //当选择下拉框的选项，更改groupPanel2和groupPanel3的显示与否
+            // 根据索引决定显示规则，按需调整规则或使用字符串匹配
+            if (comboBox1.SelectedIndex < 0)
+                return;
+            switch (comboBox1.SelectedIndex)
+            {
+                case 0: // 第一个选项：两个都显示
+                    groupPanel2.Visible = true;
+                    groupPanel3.Visible = false;
+                    break;
+                case 1: // 第二个选项：只显示 groupPanel2
+                    groupPanel2.Visible = false;
+                    groupPanel3.Visible = true;
+                    break;
+                //case 2: // 第三个选项：只显示 groupPanel3
+                //    groupPanel2.Visible = false;
+                //    groupPanel3.Visible = true;
+                //    break;
+                default: // 其它：都隐藏
+                    groupPanel2.Visible = false;
+                    groupPanel3.Visible = false;
+                    break;
+            }
         }
     }
 }
