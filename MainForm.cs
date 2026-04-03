@@ -6227,6 +6227,37 @@ namespace DoPENetConnect
 
         }
 
+        private void button1_Click(object sender, EventArgs e)
+        {
+            PosSetZero();
+        }
+
+        public void PosSetZero()
+        {            
+            cb_TarePos.Checked = true;
+            if (cb_TarePos.Checked)
+            {
+                MyEdc.Tare.Tare(DoPE.SENSOR.SENSOR_S, true);
+            }
+            else
+            {
+                MyEdc.Tare.Tare(DoPE.SENSOR.SENSOR_S, false);
+            }
+        }
+        public void LoadSetZero()
+        {
+            cb_TareLoad.Checked = true;
+            if (cb_TareLoad.Checked)
+            {
+                MyEdc.Tare.Tare(DoPE.SENSOR.SENSOR_F, true);
+            }
+            else
+            {
+                MyEdc.Tare.Tare(DoPE.SENSOR.SENSOR_F, false);
+            }
+        }
+
+
         #endregion
 
     }

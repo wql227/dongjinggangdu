@@ -25,7 +25,9 @@ namespace DoPENetConnect
         DELAY,
         HIGHPRESSURE,
         LOWPRESSURE,
-        ENDED
+        ENDED,
+        POSZERO,
+        LOADZERO
     }
     public partial class FormProgControl : Form
     {
@@ -333,6 +335,21 @@ namespace DoPENetConnect
                     ProgStatus.currentCmd = CMDNAMES.ENDED;
                     MainForm.mainform.FormFloat_bntX_MoveHalt_Click();   //保持
                     break;
+                case "位移清零":
+                    ProgStatus.currentCmd = CMDNAMES.POSZERO;
+                    if (ZeroJudgeDataQueue == null)
+                        ZeroJudgeDataQueue = new Queue<double>(3);
+                    ZeroJudgeDataQueue.Clear();
+                   
+                    MainForm.mainform.PosSetZero();
+                    break;
+                case "力清零":
+                    ProgStatus.currentCmd = CMDNAMES.LOADZERO;
+                    if (ZeroJudgeDataQueue == null)
+                        ZeroJudgeDataQueue = new Queue<double>(3);
+                    ZeroJudgeDataQueue.Clear();
+                    MainForm.mainform.LoadSetZero();
+                    break;
             }
             ProgStatus.cmdParams = cmd;
         }
@@ -377,6 +394,7 @@ namespace DoPENetConnect
         /// 
         /// </summary> 
         /// 
+        private Queue<double> ZeroJudgeDataQueue;
         public void CmdSwitch(double pos, double load, double extension,int dynCycle)
         {
             ProgStatus.pos = pos;
@@ -512,6 +530,34 @@ namespace DoPENetConnect
                     if (ProgStatus.IntervalKeepping > 0 && seconds2 >= ProgStatus.IntervalKeepping)
                     {
                         switchOrNot = true;
+                    }
+                    break;
+                case CMDNAMES.POSZERO:
+                    ZeroJudgeDataQueue.Enqueue(pos);
+                    if (ZeroJudgeDataQueue.Count == 3)
+                    {
+                        if (ZeroJudgeDataQueue.ElementAt(0) == ZeroJudgeDataQueue.ElementAt(1) && ZeroJudgeDataQueue.ElementAt(1) == ZeroJudgeDataQueue.ElementAt(2))
+                        {
+                            switchOrNot = true;
+                            ZeroJudgeDataQueue.Clear();
+                        }
+                        else
+                            ZeroJudgeDataQueue.Dequeue();
+                    }
+                   
+                    break;
+                case CMDNAMES.LOADZERO:
+                    //ZeroJudgeDataQueue.Enqueue(load);
+                    //if (ZeroJudgeDataQueue.Count == 3)
+                    {
+                        //if (ZeroJudgeDataQueue.ElementAt(0) == ZeroJudgeDataQueue.ElementAt(1) && ZeroJudgeDataQueue.ElementAt(1) == ZeroJudgeDataQueue.ElementAt(2))
+                        if(load<0.001)
+                        {
+                            switchOrNot = true;
+                            //ZeroJudgeDataQueue.Clear();
+                        }
+                        //else
+                        //    ZeroJudgeDataQueue.Dequeue();
                     }
                     break;
             }
